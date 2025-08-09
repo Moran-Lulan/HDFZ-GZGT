@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海大附中规则怪谈</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+    <style>
+        /* 引入字体 */
+        body {
+            font-family: 'Noto Serif SC', serif;
+            transition: background-color 0.8s ease, color 0.8s ease;
+        }
+
+        /* 牛皮纸背景 */
+        .bg-kraft {
+            background-color: #f3e9d2;
+            background-image: url('https://www.transparenttextures.com/patterns/kraft.png');
+        }
+
+        /* 自定义手写体风格 */
+        .font-handwritten {
+            font-family: 'Zhi Mang Xing', cursive;
+        }
+
+        /* 内容区域样式 */
+        .content-section {
+            display: none; /* 默认隐藏所有部分 */
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .content-section.active {
+            display: block; /* 显示当前活动的部分 */
+        }
+
+        /* 滚动条样式 */
+        .content-box::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .content-box::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        .content-box::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+
+        .content-box::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        /* 淡入动画 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 自定义滑块样式 */
+        input[type=range] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 5px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+            outline: none;
+            transition: opacity .2s;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #6B4F4F; /* 主题色 */
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid #f3e9d2;
+            transition: background .3s;
+        }
+
+        input[type=range]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #6B4F4F;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid #f3e9d2;
+        }
+        
+        /* 主题颜色变量 */
+        .theme-1 {
+            --bg-color: #f3e9d2;
+            --text-color: #4F4A45;
+            --title-color: #6B4F4F;
+            --slider-thumb-color: #6B4F4F;
+        }
+        .theme-2 {
+            --bg-color: #e0d8c6;
+            --text-color: #3e3a36;
+            --title-color: #5a4444;
+            --slider-thumb-color: #5a4444;
+        }
+        .theme-3 {
+            --bg-color: #c9c0ae;
+            --text-color: #33302c;
+            --title-color: #493939;
+            --slider-thumb-color: #493939;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+        /* 修改: 恢复了 .slider-label */
+        h1, .slider-label {
+            color: var(--title-color);
+        }
+        input[type=range]::-webkit-slider-thumb {
+            background-color: var(--slider-thumb-color);
+        }
+        input[type=range]::-moz-range-thumb {
+            background-color: var(--slider-thumb-color);
+        }
+    </style>
+</head>
+<body class="bg-kraft theme-1">
+
+    <div class="container mx-auto px-4 min-h-screen flex flex-col">
+        <!-- 网站标题 -->
+        <header class="text-center py-4 md:py-6">
+            <h1 class="text-4xl md:text-5xl font-bold font-serif transition-colors duration-500">海大附中规则怪谈</h1>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="flex-grow w-full max-w-5xl mx-auto flex flex-col">
+            <!-- 内容盒子 -->
+            <div id="content-container" class="content-box bg-black bg-opacity-5 p-6 md:p-8 rounded-lg shadow-inner flex-grow overflow-y-auto h-0 min-h-[50vh]">
+                <!-- 实际文字内容区域 -->
+                <div class="w-full md:w-3/4 mx-auto">
+                    <!-- 内容部分 1: 一封来自家长的信 -->
+                    <div id="content-1" class="content-section active">
+                        <h2 class="text-2xl font-bold text-center mb-6">一封来自家长的信</h2>
+                        <div class="space-y-4 text-lg leading-relaxed">
+                            <p>孩子：</p>
+                            <p>恭喜你考上了海大附中！</p>
+                            <p>但别高兴得太早，战争才刚刚开始。你可能觉得学校很好、老师和蔼、同学友善，但这些都是表象。我和你爸妈所在的“家长互助群”已经总结出了一套血泪经验。记住，我们不会害你。为了你的未来，请把以下规则刻在心里，这是你在海大附中生存下去的唯一方法。</p>
+                            <p>老师们看起来都很负责，但你要学会分辨。强调课本知识、频繁组织考试、让你刷题的，是<b>“安全教师”</b>。把“素质教育”、“全面发展”、“身心健康”挂在嘴边的，是<b>“危险教师”</b>。他们的言语具有极强的迷惑性，会让你产生“分数不重要”的幻觉。遇到“危险教师”，课堂上要礼貌附和，但绝不能相信他们的话。</p>
+                            <p>你的身边会有两类同学。一类是下了课就埋头做题，讨论排名的同学，他们是你的好朋友。<i>是你的好朋友。是你的好朋友。</i></p>
+                            <p>另一类同学，热衷于参加社团活动、体育比赛，甚至在晚自习讨论课外知识。请务必远离他们，他们是被 ██ 感染的“沉沦者”，是 ██ 的预备军。不要和他们说话，不要和他们一起玩，避免被他们的状态感染。</p>
+                            <p>学校会不定时宣传其“航海文化”特色的课程。记住，这都是为了分散你学习精力的陷阱。任何需要占用你时间的活动，都要以身体不适或课程冲突为由拒绝。如果老师强制要求参加，请立刻告知我们，我们会及时组织家长们与 <s>校长</s> 沟通，让涉事老师被及时处理。另外，千万不要在同学面前表现出任何想要参与活动的言行举止， 哪怕是在好朋友的面前。</p>
+                            <p>你的航向只有一个：<b>终点是名牌大学， 而不是什么虚无缥缈的大海</b> 。</p>
+                            <p>成绩单是你唯一的健康报告。每次考试后，必须第一时间将排名发到家庭群。如果名次下降，哪怕只是一位，也是你被环境侵蚀的警报。此时必须立刻 ██████████████████。</p>
+                            <p>关于“ ██ ”：这是最重要的一条。在海大附中，感到发自内心的“ ██ ”、“ ██ ”或者对某个与高考无关的领域产生了 ██ 是一个极其危险的信号。这说明“温水煮青蛙”策略已经对你生效。一旦产生这种情绪，请立刻拿出入学时的成绩单警醒自己，并大声朗读三遍<b>“生命可以轮回，高考只有一次！”</b>，并回忆我们为你描绘的、如果考不上好大学的“悲惨未来”。这能有效帮你祛除 ██ 。</p>
+                            <p>图书馆是知识的殿堂，但也是禁忌的黑洞。你可以去借阅习题集或参考资料，但严禁在文学、艺术或任何闲书区域逗留超过五分钟。那些书籍里藏着 █████ 。</p>
+                            <p>家长们 会不定期在校门口“视察”，这是为了检查你的精神状态。如果你看起来过于 ██ ，我们会认为你的防护出现了漏洞。请保持适度的焦虑感，这是上进的表现，也会让 <b>我们</b> 放心。</p>
+                            <p>孩子，请理解。外界对这所学校有各种各样的传言，我们宁可信其有，不可信其无。我们所做的一切， <i>都是为了你好</i> 。当你感觉这些规则让你痛苦、压抑时，请记住，是规则在起作用。</p>
+                            <p>它在保护你，不让你成为 “可惜了”的失败案例。</p>
+                            <p>祝你成功，孩子！</p>
+                            <p class="text-right">你的父母亲</p>
+                        </div>
+                    </div>
+                    <!-- 内容部分 2: 散落在图书馆的日记 -->
+                    <div id="content-2" class="content-section">
+                        <h2 class="text-2xl font-bold text-center mb-6">散落在图书馆的日记</h2>
+                        <div class="space-y-4 text-lg leading-relaxed font-handwritten text-xl">
+                            <p>6月9日 晴</p>
+                            <p>终于毕业啦！今天考完日语听说就结束！话说我们这一届好像是最后一届有日语老师带的学生们了，往后似乎要选择除了英语之外的其他语言就只能自学了。唉，悲惨啊，学弟学妹们~~</p>
+                            <p>6月10日 雨</p>
+                            <p>有些奇怪。我们的日语老师似乎不是自愿离职的。</p>
+                            <p>另外，为什么最近 ███ 上关于海大附中的帖子越来越多了？最近好像也没什么大事儿啊，学生们的高考成绩还没公布呢，这么着急干什么……</p>
+                            <p>等等。是谁说的海大附中这一次成绩很好，一本率比网上说的高了30%左右……？</p>
+                            <p>6月12日 雨</p>
+                            <p>太奇怪了。我从来没觉得这么奇怪过。</p>
+                            <p>我昨天一整天都在查舆论的源头，可真的什么也查不出。</p>
+                            <p>像是一个莫比乌斯环……每次以为有了新方向，到头来再一看还是原地踏步。</p>
+                            <p>说真的，有点吓人了。到底为什么会这样？这不像是正常的。</p>
+                            <p>6月13日 晴</p>
+                            <p>去他的吧，先关心下分数吧。</p>
+                            <p>6月14日 阴</p>
+                            <p>不能再查下去了。</p>
+                            <p>6月15日 阴</p>
+                            <p>一无所获。</p>
+                            <p>我甚至不知道我哪来的毅力。</p>
+                            <p>6月16日 雨</p>
+                            <p>一无所获。</p>
+                            <p>6月17日 雨</p>
+                            <p>一无所获。</p>
+                            <p><i>（6月18日到6月21日的日记都在重复这句话）</i></p>
+                            <p>6月23日 晴</p>
+                            <p>出分了！！这次考的还蛮好，不说别的，上个目标一本应该是够了！耶！！</p>
+                            <p>6月25日 阴</p>
+                            <p>一本率和舆论完全对上了。家长们竟然也不觉得奇怪……！明明在出分之前就得知了这个消息，我们学校还没那个能力让一本提前录取那么多人吧，散播舆论的人到底是怎么知道的？</p>
+                            <p>或者说，只是一个谣言，但是为什么会传开这么广的范围，而且官方也坐视不理呢？有几次都差点上热搜了喂……</p>
+                            <p>6 月 26日 阴 阴 阴阴 阴 阴 阴 阴 阴阴 阴阴</p>
+                            <p>我 明 白 了 。</p>
+                            <p>6月27日 阴</p>
+                            <p>不要相信家长们。</p>
+                            <p>6 月2 8日  晴</p>
+                            <p>昨 天 的 调<ruby>查<rt>  </rt></ruby>结<ruby>果<rt>  </rt></ruby>似<ruby>乎<rt>  </rt></ruby>是<ruby>错<rt>  </rt></ruby>误<ruby>的<rt>  </rt></ruby>，<ruby>必<rt>  </rt></ruby>须<ruby>一<rt>  </rt></ruby>定<ruby>要<rt>  </rt></ruby>相<ruby>信<rt>  </rt></ruby>家<ruby>长<rt>  </rt></ruby>们<ruby>。<rt>  </rt></ruby></p>
+                            <p>6月2 9 日 阴</p>
+                            <p>好开 心呀。</p>
+                            <p>6月 30 日 雨</p>
+                            <p>雨越 下 越大。</p>
+                            <p>6月31日 晴</p>
+                            <p>雨滴狠难吃。</p>
+                            <p>6 月3 2 日  晴</p>
+                            <p>如果发现了诡异之处，晴忽略。我患上了焦虑症和解离性障碍。我已经不记得自己曾经干过什么了。看着这一张毕业通知书，真是讽刺啊。哈。我现在是个脑袋空空的废人了。</p>
+                            <p>6月33日 阴</p>
+                            <p>这是我的日记。我在对谁说话？</p>
+                            <p>6月34日</p>
+                            <p><i>（日记到此没了后文，似乎是被什么东西撕掉了，但是边缘的锯齿很圆滑）</i></p>
+                        </div>
+                    </div>
+                    <!-- 内容部分 3: 海大附中幸存者守则 -->
+                    <div id="content-3" class="content-section">
+                        <h2 class="text-2xl font-bold text-center mb-6">海大附中幸存者守则</h2>
+                        <div class="space-y-4 text-lg leading-relaxed">
+                            <p>只有看到过 <i>信</i> 的人才有必要打开这封信。</p>
+                            <p>如果你正在读这段文字，那么我很抱歉。真的。</p>
+                            <p>你和我一样，因为按捺不住的好奇心，犯下了不可挽回的错误。现在，无论你把那封信烧掉、撕碎，还是假装从未看过，都已经晚了。你和我都已经被“█”标记了。</p>
+                            <p>现在，请你看完我写的故事。</p>
+                            <p>这故事在你现在看到时，大概率就已经不在过去存在了。</p>
+                            <p>那时，有一个人的好朋友，他叫李。他们从初中就在一起，他一直是我追赶的目标，聪明，但不死板。他是那种真正的好学生。</p>
+                            <p>那封信寄到他家后，一切都变了。</p>
+                            <p>起初，李只是变得更焦虑。他不再和那个人讨论电影，书包里塞满了五三和天利三十八套。他桌上的高达模型被一本厚厚的词典取代。那个人问他怎么了，他只是摇摇头，眼神躲闪，说：“快高考了，没时间玩了。”</p>
+                            <p>那年，李高一。</p>
+                            <p>那个人发觉了不对劲。李的“努力”带着一种……不正常的恐惧。</p>
+                            <p>李开始疏远那个人，疏远所有那些“危险教师”口中的█同学。他开始执行信上所有的规则，把自己变成一个完美的机器。</p>
+                            <p>有一次，那个人堵住他，问他是不是家里给的压力太大了。</p>
+                            <p>他看着<s>我</s>那个人，眼神里是<s>我</s>从未见过的痛苦和恐惧，低声说：“别问。永远别看那封信。答应我，就当是为了我好。”</p>
+                            <p>那是他对那个人说的最后一句话。</p>
+                            <p>后来，他 <b>自杀了</b> 。</p>
+                            <p>他是笑着死去的。死的无声无息。</p>
+                            <p>那个人最后还是没听他的，以为只要知道了他在怕什么，就能找到他死亡的真相。</p>
+                            <p>于是，那个人偷偷翻开了那封信。</p>
+                            <p>那个人后悔了一生，短暂的一生。</p>
+                            <p>李做出了他的决定，用死亡反抗规则。那个人也做出了<s>我</s> <b>他</b> 的决定。</p>
+                            <p>会观星的李已经死了。</p>
+                            <p>现在，轮到你了。你也看到了那封信，你也站在了这个岔路口。</p>
+                            <p>按照那封信的规则走，你会变成下一个李。</p>
+                            <p>触犯那封信的规则，你会怎么样？我不知道。也许是消失，也许更糟。</p>
+                            <p>但是，在我被吞噬之前，我整理出了第三条路。这不是一条通往自由的路，但它或许能让你活得更久些，更像“人”些。</p>
+                            <p class="font-bold mt-6 text-xl">《海大附中幸存者守则》</p>
+                            <p><b>主动接触“危险教师”。</b>  但绝不是寻求庇护。他们是“█”的规则无法完全渗透的“安全区”。在他们的课堂上，你可以短暂地找回一丝██。但千万不要向他们 <i>暴露规则</i> ！</p>
+                            <p><b>尽可能地与“沉沦者”来往。</b>  他们是你真正的盟友。他们身上有“█”最厌恶的东西——鲜活的██。尽量正常地和他们聊天、交往、接触。但是，不要形成固定的小团体，这会让他们在“█”的眼中过于显眼。要记得分散、流动。单次接触他们的时间最好不要超过8分钟。当预备铃响起时，停下一切交流，准备下一堂课。</p>
+                            <p><b>不要拒绝活动。</b>  “AI科创”课是最好的伪装。你可以参加，因为它与学习强相关，这会让“家长们”觉得你仍在掌控之中。在活动中，尽量延长自己和“沉沦者”交往的时间，但不要超过30分钟，并且尽量分散式地间歇进行。</p>
+                            <p><b>不要参加航海特色活动。</b> 这会让“█”猛然警觉。</p>
+                            <p><b>成绩是最好的伪装。</b>  最顶尖和最末尾都容易被“█”注意到。你要做的，是成为中游的大多数。成绩要稳定，让自己看起来像个努力但天赋有限的普通学生。</p>
+                            <p><b>表演情绪。</b>  在家长面前，要表现出 “适度的焦虑”和“疲惫感”。但在宿舍熄灯后，务必将所有的真实情感倾泻出来。如果太久不做，你就会忘记如何██。</p>
+                            <p><b>不要 <i>完全</i> 相信任何书信。</b>  保持最高警惕。“█”在学习人类，但总有破绽。</p>
+                            <p><b>熄灯之后是安全的。</b> 你可以在熄灯后与同学讨论任何事情，但不能提到 <i>规则</i> 。同时，你必须提防查寝的工作人员。一旦你被取消住宿资格，成为走读生的你，回到的那个家，只会是信中的家。</p>
+                            <p><b>不能向任何人、以任何形式透露任何一切有关规则的事情。</b></p>
+                            <p>记住，我们无法战胜“█”。我们能做的，只有欺骗“█”，拖延时间，尽可能完整地保留自己，直到毕业的那一天。</p>
+                            <p>希望你比我……也比李，能坚持得更久。</p>
+                            <p>活下去。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 底部控制和脚注 (修改: 结构调整) -->
+        <footer class="text-center w-full max-w-5xl mx-auto mt-auto">
+            <!-- 切换滑块 -->
+            <div class="max-w-md mx-auto py-4">
+                <!-- 修改: 增加了 slider-label class -->
+                <div class="flex justify-between text-sm slider-label font-bold mb-2 transition-colors duration-500">
+                    <span>家长的信</span>
+                    <span>图书馆日记</span>
+                    <span>幸存者守则</span>
+                </div>
+                <input id="content-slider" type="range" min="1" max="3" value="1" class="w-full">
+            </div>
+            <!-- 踢脚线 -->
+            <div class="w-full bg-[var(--title-color)] py-3 transition-colors duration-500">
+                <!-- 修改: 移除了外边距, 增大了字号 -->
+                <p class="text-sm opacity-70 text-[var(--bg-color)]">本文提到的所有校名、人名、地名等皆为虚构，请勿代入任何现实</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // --- DOM元素获取 ---
+        const slider = document.getElementById('content-slider');
+        const contentSections = document.querySelectorAll('.content-section');
+        const body = document.body;
+
+        // --- 事件监听 ---
+        slider.addEventListener('input', handleSliderChange);
+
+        // --- 函数定义 ---
+
+        /**
+         * 处理滑块变化事件
+         * 根据滑块的值切换显示的内容和网站主题
+         */
+        function handleSliderChange() {
+            const value = slider.value;
+            
+            // 1. 切换内容显示
+            updateContentVisibility(value);
+
+            // 2. 切换主题颜色
+            updateTheme(value);
+        }
+
+        /**
+         * 更新内容的可见性
+         * @param {string} activeIndex - 当前活动内容的索引 ('1', '2', or '3')
+         */
+        function updateContentVisibility(activeIndex) {
+            contentSections.forEach(section => {
+                // 判断当前section的id是否与目标id匹配
+                if (section.id === `content-${activeIndex}`) {
+                    section.classList.add('active');
+                } else {
+                    section.classList.remove('active');
+                }
+            });
+             // 切换后将滚动条重置到顶部
+            document.getElementById('content-container').scrollTop = 0;
+        }
+
+        /**
+         * 更新网站的颜色主题
+         * @param {string} themeIndex - 当前主题的索引 ('1', '2', or '3')
+         */
+        function updateTheme(themeIndex) {
+            // 移除所有可能的主题类
+            body.classList.remove('theme-1', 'theme-2', 'theme-3');
+            // 添加当前的主题类
+            body.classList.add(`theme-${themeIndex}`);
+        }
+
+        // --- 初始化 ---
+        // 页面加载时，确保初始状态正确
+        updateContentVisibility('1');
+        updateTheme('1');
+    </script>
+</body>
+</html>
